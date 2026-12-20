@@ -55,7 +55,7 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
           src={photo}
           alt={person.photoAlt[lang]}
           widths={[240, 480]}
-          sizes="15rem"
+          sizes="(min-width: 48rem) 15rem, 10.5rem"
           formats={["avif", "webp"]}
           loading="eager"
           fetchpriority="high"
@@ -357,14 +357,14 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
 
   .dome {
     position: relative;
-    width: 19rem;
-    aspect-ratio: 19 / 23;
+    width: 22rem;
+    aspect-ratio: 22 / 27;
   }
 
   .dome-tiles {
     position: absolute;
     inset: 0;
-    border-radius: 9.5rem 9.5rem 0 0;
+    border-radius: 11rem 11rem 0 0;
     animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
@@ -372,10 +372,10 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
     position: absolute;
     left: 50%;
     bottom: 0;
-    width: 13rem;
-    height: 17rem;
+    width: 15rem;
+    height: 19.5rem;
     transform: translateX(-50%);
-    border-radius: 6.5rem 6.5rem 0 0;
+    border-radius: 7.5rem 7.5rem 0 0;
     border: 6px solid var(--glaze);
     border-bottom: 0;
     object-fit: cover;
@@ -646,6 +646,7 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
 
   .frieze {
     --s: 1.4rem;
+    background-position: 0 -0.7rem;
     position: absolute;
     inset: 0 0 auto;
     height: 1.4rem;

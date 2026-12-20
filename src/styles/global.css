@@ -29,8 +29,8 @@
   --glaze: #0d2b57;
   --on-glaze: #ffffff;
   --on-glaze-muted: #c7d5ea;
-  --tile-line: #2d68b8;
-  --tile-fill: #153a70;
+  --tile-fill: #163d76;
+  --tile-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23163d76' stroke='%234a86d4' stroke-width='2'%3E%3Ccircle cx='20' cy='60' r='19'/%3E%3Ccircle cx='0' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='0' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='20' cy='-20' r='19'/%3E%3C/g%3E%3C/svg%3E");
   --chip: #e9edf3;
   --chip-text: #172033;
   --shadow: none;
@@ -55,8 +55,8 @@
     --glaze: #08142a;
     --on-glaze: #e8edf5;
     --on-glaze-muted: #c7d5ea;
-    --tile-line: #1f4c8c;
     --tile-fill: #0f2547;
+    --tile-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%230f2547' stroke='%232a5a9e' stroke-width='2'%3E%3Ccircle cx='20' cy='60' r='19'/%3E%3Ccircle cx='0' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='0' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='20' cy='-20' r='19'/%3E%3C/g%3E%3C/svg%3E");
     --chip: #182d4f;
     --chip-text: #e8edf5;
   }
@@ -76,8 +76,8 @@
   --glaze: #08142a;
   --on-glaze: #e8edf5;
   --on-glaze-muted: #c7d5ea;
-  --tile-line: #1f4c8c;
   --tile-fill: #0f2547;
+  --tile-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%230f2547' stroke='%232a5a9e' stroke-width='2'%3E%3Ccircle cx='20' cy='60' r='19'/%3E%3Ccircle cx='0' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='0' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='20' cy='-20' r='19'/%3E%3C/g%3E%3C/svg%3E");
   --chip: #182d4f;
   --chip-text: #e8edf5;
 }
@@ -279,30 +279,12 @@ ul {
   flex: none;
 }
 
-/*
- * Escamas del azulejo de las cúpulas: dos capas de arcos desplazadas medio módulo.
- * Solo decora zonas donde no hay texto encima.
- */
+/* Escamas del azulejo de las cúpulas (patrón SVG). Solo decora zonas sin texto encima. */
 .tiles {
-  --s: 2.4rem;
+  --s: 2.5rem;
   background-color: var(--tile-fill);
-  background-image:
-    radial-gradient(
-      circle at 50% 100%,
-      transparent 0 calc(var(--s) * 0.38),
-      var(--tile-line) calc(var(--s) * 0.38 + 1px) calc(var(--s) * 0.5),
-      transparent calc(var(--s) * 0.5 + 1px)
-    ),
-    radial-gradient(
-      circle at 50% 100%,
-      transparent 0 calc(var(--s) * 0.38),
-      var(--tile-line) calc(var(--s) * 0.38 + 1px) calc(var(--s) * 0.5),
-      transparent calc(var(--s) * 0.5 + 1px)
-    );
-  background-size: var(--s) calc(var(--s) / 2);
-  background-position:
-    0 0,
-    calc(var(--s) / 2) calc(var(--s) / 4);
+  background-image: var(--tile-img);
+  background-size: var(--s) var(--s);
 }
 
 @media (prefers-reduced-motion: reduce) {
