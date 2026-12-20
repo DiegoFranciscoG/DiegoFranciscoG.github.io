@@ -1,14 +1,13 @@
 /*
- * Identidad: el azulejo de las cúpulas de la Catedral Nueva de Cuenca.
- * Azul vidriado, mármol claro y ladrillo de las casas del centro; una sola familia
- * tipográfica (Archivo, de Omnibus-Type) que cambia de ancho según el papel del texto.
+ * Estilo pastel con formas: paneles en rosa, lila, menta y mantequilla, y unas pocas
+ * figuras de color (círculo, elipse, sol y destello) que vuelven en todo el sitio.
+ * Tipografía: Figtree, geométrica y amable, en una sola familia.
  */
 
 @font-face {
-  font-family: "Archivo";
-  src: url("/fonts/archivo-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
@@ -17,69 +16,82 @@
 
 :root {
   color-scheme: light;
-  --bg: #f5f6f8;
+  --bg: #fff7f9;
   --surface: #ffffff;
-  --surface-2: #e9edf3;
-  --text: #172033;
-  --muted: #4b5568;
-  --border: #d3d9e3;
-  --primary: #1f57a4;
+  --surface-2: #f6edf1;
+  --text: #2e2a33;
+  --muted: #5f5866;
+  --border: #ecdde4;
+  --primary: #6a3fd0;
   --on-primary: #ffffff;
-  --accent: #a23a26;
-  --glaze: #0d2b57;
-  --on-glaze: #ffffff;
-  --on-glaze-muted: #c7d5ea;
-  --tile-fill: #163d76;
-  --tile-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23163d76' stroke='%234a86d4' stroke-width='2'%3E%3Ccircle cx='20' cy='60' r='19'/%3E%3Ccircle cx='0' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='0' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='20' cy='-20' r='19'/%3E%3C/g%3E%3C/svg%3E");
-  --chip: #e9edf3;
-  --chip-text: #172033;
+  --accent: #0d7a6f;
+  --ink: #2e2a33;
+  --on-ink: #ffffff;
+  /* Pasteles de los paneles */
+  --pink: #fcd9e5;
+  --pink-line: #f8c5d6;
+  --lilac: #e5dcfb;
+  --mint: #d3f2e9;
+  --butter: #fff0c2;
+  /* Colores de las figuras (solo decoración) */
+  --shape-teal: #18a999;
+  --shape-lilac: #b9a6f2;
+  --shape-sun: #ffd55c;
+  --shape-ray: #ff8fb8;
+  --shape-star: #ff9f1c;
+  --chip: rgb(255 255 255 / 70%);
+  --chip-text: #2e2a33;
   --shadow: none;
-  --radius: 4px;
+  --radius: 22px;
   --max: 72rem;
-  --font: "Archivo", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "Archivo", ui-monospace, Consolas, monospace;
+  --font: "Figtree", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0b1830;
-    --surface: #12233f;
-    --surface-2: #182d4f;
-    --text: #e8edf5;
-    --muted: #a8b4c8;
-    --border: #253a5c;
-    --primary: #8db6ec;
-    --on-primary: #0b1830;
-    --accent: #e8956f;
-    --glaze: #08142a;
-    --on-glaze: #e8edf5;
-    --on-glaze-muted: #c7d5ea;
-    --tile-fill: #0f2547;
-    --tile-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%230f2547' stroke='%232a5a9e' stroke-width='2'%3E%3Ccircle cx='20' cy='60' r='19'/%3E%3Ccircle cx='0' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='0' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='20' cy='-20' r='19'/%3E%3C/g%3E%3C/svg%3E");
-    --chip: #182d4f;
-    --chip-text: #e8edf5;
+    --bg: #1d1922;
+    --surface: #2b2433;
+    --surface-2: #332b3c;
+    --text: #f3eef5;
+    --muted: #b7aec0;
+    --border: #3d3447;
+    --primary: #c7b3ff;
+    --on-primary: #1d1922;
+    --accent: #6fd9c8;
+    --ink: #f3eef5;
+    --on-ink: #1d1922;
+    --pink: #3b2532;
+    --pink-line: #45293a;
+    --lilac: #2e2744;
+    --mint: #1f3530;
+    --butter: #3a3322;
+    --chip: rgb(255 255 255 / 9%);
+    --chip-text: #f3eef5;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b1830;
-  --surface: #12233f;
-  --surface-2: #182d4f;
-  --text: #e8edf5;
-  --muted: #a8b4c8;
-  --border: #253a5c;
-  --primary: #8db6ec;
-  --on-primary: #0b1830;
-  --accent: #e8956f;
-  --glaze: #08142a;
-  --on-glaze: #e8edf5;
-  --on-glaze-muted: #c7d5ea;
-  --tile-fill: #0f2547;
-  --tile-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%230f2547' stroke='%232a5a9e' stroke-width='2'%3E%3Ccircle cx='20' cy='60' r='19'/%3E%3Ccircle cx='0' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='0' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='20' cy='-20' r='19'/%3E%3C/g%3E%3C/svg%3E");
-  --chip: #182d4f;
-  --chip-text: #e8edf5;
+  --bg: #1d1922;
+  --surface: #2b2433;
+  --surface-2: #332b3c;
+  --text: #f3eef5;
+  --muted: #b7aec0;
+  --border: #3d3447;
+  --primary: #c7b3ff;
+  --on-primary: #1d1922;
+  --accent: #6fd9c8;
+  --ink: #f3eef5;
+  --on-ink: #1d1922;
+  --pink: #3b2532;
+  --pink-line: #45293a;
+  --lilac: #2e2744;
+  --mint: #1f3530;
+  --butter: #3a3322;
+  --chip: rgb(255 255 255 / 9%);
+  --chip-text: #f3eef5;
 }
 
 *,
@@ -98,10 +110,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.6 var(--font);
-  font-stretch: 100%;
+  font: 400 1.0625rem/1.65 var(--font);
   overflow-x: hidden;
-  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -112,19 +122,18 @@ img {
 
 a {
   color: var(--primary);
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 2.5px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--primary);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 h1,
@@ -132,22 +141,20 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
-/* Los títulos se ensanchan: el ancho expandido de Archivo es la voz del sitio. */
 h2 {
-  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 h3 {
   font-size: 1.2rem;
   font-weight: 700;
-  font-stretch: 112%;
+  letter-spacing: -0.01em;
 }
 
 h4 {
@@ -186,9 +193,10 @@ ul {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  padding: 0.75rem 1rem;
-  background: var(--primary);
-  color: var(--on-primary);
+  padding: 0.75rem 1.1rem;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: 999px;
   font-weight: 700;
 }
 
@@ -197,13 +205,13 @@ ul {
 }
 
 .section {
-  padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+  padding-block: clamp(3.5rem, 2rem + 5vw, 6rem);
 }
 
 .section-head {
   display: grid;
-  gap: 0.9rem;
-  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  gap: 0.8rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 2.75rem);
   max-width: 46rem;
 }
 
@@ -212,35 +220,30 @@ ul {
   max-width: 40rem;
 }
 
-/* Datos cortos (stack, fechas): Archivo angosto en vez de una monoespaciada. */
-.eyebrow,
-.chips,
-.period {
-  font-stretch: 75%;
-}
-
 .eyebrow {
   color: var(--muted);
   font-weight: 600;
   font-size: 0.95rem;
 }
 
-/* Stack como lista corrida, separada por barras finas, no como píldoras. */
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 0;
+  gap: 0.4rem;
   list-style: none;
-  color: var(--muted);
-  font-size: 0.98rem;
+}
+
+.chips li {
+  background: var(--chip);
+  color: var(--chip-text);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.86rem;
   font-weight: 600;
 }
 
-.chips li + li::before {
-  content: "/";
-  margin-inline: 0.45rem;
-  color: var(--border);
-  font-weight: 400;
+.period {
+  font-weight: 700;
 }
 
 .button {
@@ -249,42 +252,33 @@ ul {
   justify-content: center;
   gap: 0.55rem;
   min-height: 2.9rem;
-  padding: 0.6rem 1.25rem;
-  border-radius: var(--radius);
-  border: 2px solid currentColor;
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
   background: transparent;
-  color: inherit;
+  color: var(--text);
   font-weight: 700;
-  font-stretch: 110%;
   text-decoration: none;
 }
 
 .button:hover {
-  background: color-mix(in srgb, currentColor 10%, transparent);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .button.primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
 }
 
 .button.primary:hover {
-  background: color-mix(in srgb, var(--primary) 88%, var(--text));
+  background: color-mix(in srgb, var(--ink) 85%, var(--primary));
 }
 
 .button svg {
   width: 1.1rem;
   height: 1.1rem;
   flex: none;
-}
-
-/* Escamas del azulejo de las cúpulas (patrón SVG). Solo decora zonas sin texto encima. */
-.tiles {
-  --s: 2.5rem;
-  background-color: var(--tile-fill);
-  background-image: var(--tile-img);
-  background-size: var(--s) var(--s);
 }
 
 @media (prefers-reduced-motion: reduce) {

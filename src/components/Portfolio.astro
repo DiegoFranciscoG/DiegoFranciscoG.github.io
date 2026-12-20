@@ -32,56 +32,66 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
 
 <main id="contenido">
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <h1>{person.name}</h1>
-        <p class="role">{person.role[lang]}</p>
-        <p class="lead">{person.lead[lang]}</p>
-        <div class="actions">
-          <a class="button primary" href="#proyectos">{s.heroCta}</a>
-          <a class="button" href={LINKEDIN}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.06c.53-1 1.83-1.75 3.44-1.75 3.68 0 4.2 2.2 4.2 5.06v6.19h-4v-5.48c0-1.31-.02-2.98-1.82-2.98-1.82 0-2.1 1.42-2.1 2.89v5.57H10v-11Z"></path></svg>
-            LinkedIn
-          </a>
-          <a class="button" href={GITHUB}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.8c-2.93.64-3.55-1.24-3.55-1.24-.48-1.22-1.17-1.54-1.17-1.54-.96-.66.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.34-.27-4.8-1.17-4.8-5.2 0-1.15.41-2.09 1.08-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.52.1 2.79.67.74 1.08 1.68 1.08 2.83 0 4.04-2.47 4.93-4.81 5.19.38.33.71.97.71 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"></path></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-      <div class="dome">
-        <div class="dome-tiles tiles" aria-hidden="true"></div>
-        <Picture
-          src={photo}
-          alt={person.photoAlt[lang]}
-          widths={[240, 480]}
-          sizes="(min-width: 48rem) 15rem, 10.5rem"
-          formats={["avif", "webp"]}
-          loading="eager"
-          fetchpriority="high"
-          class="photo"
-        />
-      </div>
-    </div>
     <div class="container">
-      <dl class="facts">
-        <div>
-          <dt>{s.stats.location}</dt>
-          <dd>{person.location[lang]}</dd>
+      <div class="hero-panel">
+        <div class="hero-text">
+          <Picture
+            src={photo}
+            alt={person.photoAlt[lang]}
+            widths={[112, 224]}
+            sizes="7rem"
+            formats={["avif", "webp"]}
+            loading="eager"
+            fetchpriority="high"
+            class="photo"
+          />
+          <h1>{person.name}</h1>
+          <p class="role">{person.role[lang]}</p>
+          <p class="lead">{person.lead[lang]}</p>
+          <div class="actions">
+            <a class="button primary" href="#proyectos">{s.heroCta}</a>
+            <a class="button" href={LINKEDIN}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.06c.53-1 1.83-1.75 3.44-1.75 3.68 0 4.2 2.2 4.2 5.06v6.19h-4v-5.48c0-1.31-.02-2.98-1.82-2.98-1.82 0-2.1 1.42-2.1 2.89v5.57H10v-11Z"></path></svg>
+              LinkedIn
+            </a>
+            <a class="button" href={GITHUB}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.8c-2.93.64-3.55-1.24-3.55-1.24-.48-1.22-1.17-1.54-1.17-1.54-.96-.66.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.34-.27-4.8-1.17-4.8-5.2 0-1.15.41-2.09 1.08-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.52.1 2.79.67.74 1.08 1.68 1.08 2.83 0 4.04-2.47 4.93-4.81 5.19.38.33.71.97.71 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"></path></svg>
+              GitHub
+            </a>
+          </div>
         </div>
-        <div>
-          <dt>{s.stats.projects}</dt>
-          <dd>{projectCount}</dd>
-        </div>
-        <div>
-          <dt>{s.stats.certifications}</dt>
-          <dd>{certificationCount}</dd>
-        </div>
-        <div>
-          <dt>{s.stats.availability}</dt>
-          <dd>{s.availabilityValue}</dd>
-        </div>
-      </dl>
+        <svg class="shapes" viewBox="0 0 360 330" aria-hidden="true">
+          <circle class="s-teal" cx="128" cy="118" r="76"></circle>
+          <ellipse class="s-lilac" cx="124" cy="112" rx="66" ry="34" transform="rotate(-24 124 112)"></ellipse>
+          <g class="s-rays">
+            {
+              Array.from({ length: 18 }, (_, i) => (
+                <line x1="258" y1="152" x2="258" y2="112" transform={`rotate(${i * 20} 258 222)`}></line>
+              ))
+            }
+          </g>
+          <circle class="s-sun" cx="258" cy="222" r="46"></circle>
+          <path class="s-star" d="M120 236c4 22 10 28 32 32-22 4-28 10-32 32-4-22-10-28-32-32 22-4 28-10 32-32Z"></path>
+        </svg>
+        <dl class="facts">
+          <div>
+            <dt>{s.stats.location}</dt>
+            <dd>{person.location[lang]}</dd>
+          </div>
+          <div>
+            <dt>{s.stats.projects}</dt>
+            <dd>{projectCount}</dd>
+          </div>
+          <div>
+            <dt>{s.stats.certifications}</dt>
+            <dd>{certificationCount}</dd>
+          </div>
+          <div>
+            <dt>{s.stats.availability}</dt>
+            <dd>{s.availabilityValue}</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -132,9 +142,9 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
 
       <h3 class="subhead">{s.recentProjects}</h3>
       {
-        recentProjects.map((group) => (
+        recentProjects.map((group, index) => (
           <>
-            <h4 class="area">{group.area[lang]}</h4>
+            <h4 class="area" data-shape={index % 3}>{group.area[lang]}</h4>
             <ul class="others">
               {group.items.map((item) => (
                 <li>
@@ -265,7 +275,6 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
   </section>
 
   <section class="section contact-band" id="contacto" aria-labelledby="contacto-title">
-    <div class="frieze tiles" aria-hidden="true"></div>
     <div class="container contact">
       <div>
         <h2 id="contacto-title">{s.contactTitle}</h2>
@@ -288,46 +297,60 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
 
 
 <style>
-  /* Portada: banda de azul vidriado con la cúpula de azulejos enmarcando la foto. */
+  /* ——— Portada: panel rosa con columnas suaves y las figuras de color ——— */
   .hero {
-    background: var(--glaze);
-    color: var(--on-glaze);
-    padding-top: clamp(3rem, 2rem + 5vw, 6rem);
+    padding-top: clamp(1rem, 0.5rem + 2vw, 2rem);
+  }
+
+  .hero-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr);
+    gap: 1.5rem 2rem;
+    align-items: center;
+    padding: clamp(1.75rem, 1rem + 4vw, 4rem);
+    border-radius: 32px;
+    background-color: var(--pink);
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(12.5% - 10px),
+      var(--pink-line) calc(12.5% - 10px) 12.5%
+    );
     overflow: hidden;
   }
 
-  .hero-grid {
+  .hero-text {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
-    align-items: end;
+    gap: 1rem;
+    justify-items: start;
   }
 
-  .hero-text {
-    display: grid;
-    gap: 1.1rem;
-    padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  .hero-text :global(.photo) {
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--surface);
+    margin-bottom: 0.5rem;
   }
 
   h1 {
-    font-size: clamp(2.5rem, 1.1rem + 5.4vw, 5.6rem);
-    font-weight: 900;
-    font-stretch: 125%;
-    line-height: 0.92;
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.04;
     letter-spacing: -0.035em;
   }
 
   .role {
-    color: var(--on-glaze-muted);
-    font-size: clamp(1.1rem, 1rem + 0.6vw, 1.45rem);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
     font-weight: 600;
-    font-stretch: 112%;
   }
 
   .lead {
-    max-width: 38rem;
-    color: var(--on-glaze-muted);
-    font-size: 1.1rem;
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: 1.08rem;
   }
 
   .actions {
@@ -337,135 +360,138 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
     margin-top: 0.5rem;
   }
 
-  .hero .button.primary,
-  .contact-band .button.primary {
-    background: var(--on-glaze);
-    border-color: var(--on-glaze);
-    color: var(--glaze);
+  .shapes {
+    width: 100%;
+    max-width: 26rem;
+    justify-self: center;
+    overflow: visible;
   }
 
-  .hero .button.primary:hover,
-  .contact-band .button.primary:hover {
-    background: var(--on-glaze-muted);
-    border-color: var(--on-glaze-muted);
+  .s-teal {
+    fill: var(--shape-teal);
   }
 
-  .hero a:focus-visible,
-  .contact-band a:focus-visible {
-    outline-color: var(--on-glaze);
+  .s-lilac {
+    fill: var(--shape-lilac);
+    stroke: #2e2a33;
+    stroke-width: 3;
   }
 
-  .dome {
-    position: relative;
-    width: 22rem;
-    aspect-ratio: 22 / 27;
+  .s-rays {
+    stroke: var(--shape-ray);
+    stroke-width: 9;
+    stroke-linecap: round;
+    transform-origin: 258px 222px;
+    animation: spin 60s linear infinite;
   }
 
-  .dome-tiles {
-    position: absolute;
-    inset: 0;
-    border-radius: 11rem 11rem 0 0;
-    animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .s-sun {
+    fill: var(--shape-sun);
   }
 
-  .dome :global(.photo) {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 15rem;
-    height: 19.5rem;
-    transform: translateX(-50%);
-    border-radius: 7.5rem 7.5rem 0 0;
-    border: 6px solid var(--glaze);
-    border-bottom: 0;
-    object-fit: cover;
+  .s-star {
+    fill: var(--shape-star);
   }
 
-  @keyframes rise {
-    from {
-      clip-path: inset(100% 0 0 0);
-    }
-
+  @keyframes spin {
     to {
-      clip-path: inset(0 0 0 0);
+      transform: rotate(360deg);
     }
   }
 
-  /* La cúpula se apoya sobre esta cornisa de datos. */
   .facts {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    margin: 0;
-    border-top: 1px solid color-mix(in srgb, var(--on-glaze) 28%, transparent);
+    gap: 0.6rem;
+    margin: 0.5rem 0 0;
   }
 
   .facts div {
     display: grid;
-    gap: 0.1rem;
-    padding: 1rem 2.5rem 1.4rem 0;
+    gap: 0.05rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 16px;
+    background: var(--surface);
   }
 
   .facts dt {
-    color: var(--on-glaze-muted);
-    font-size: 0.92rem;
-    font-stretch: 75%;
+    color: var(--muted);
+    font-size: 0.85rem;
     font-weight: 600;
   }
 
   .facts dd {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    font-stretch: 112%;
   }
 
-  /* Proyectos destacados: sin cajas ni sombras; una regla gruesa abre cada uno. */
+  /* ——— Proyectos destacados: tarjeta blanca, la captura sobre un marco pastel ——— */
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: 3.25rem 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1.25rem;
     list-style: none;
   }
 
   .card {
-    display: grid;
+    --frame: var(--pink);
+    display: flex;
+    flex-direction: column;
     gap: 1.1rem;
-    align-content: start;
-    padding-top: 1.25rem;
-    border-top: 3px solid var(--text);
+    padding: 0.75rem 0.75rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .card:nth-child(4n + 2) {
+    --frame: var(--lilac);
+  }
+
+  .card:nth-child(4n + 3) {
+    --frame: var(--mint);
+  }
+
+  .card:nth-child(4n + 4) {
+    --frame: var(--butter);
   }
 
   .card :global(.shot) {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: var(--radius);
-    outline: 1px solid var(--border);
-    outline-offset: -1px;
+    border-radius: 12px;
+    padding: 0.6rem;
+    background: var(--frame);
   }
 
   .card-body {
     display: grid;
     gap: 0.6rem;
     align-content: start;
+    padding-inline: 0.6rem;
+    flex: 1;
   }
 
   .card h3 {
-    font-size: 1.5rem;
-    font-weight: 800;
-    font-stretch: 120%;
-    letter-spacing: -0.01em;
+    font-size: 1.35rem;
   }
 
   .tagline {
-    color: var(--primary);
+    color: var(--muted);
     font-weight: 600;
+  }
+
+  .card :global(.chips li) {
+    background: var(--surface-2);
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 1.25rem;
     margin-top: 0.3rem;
     font-weight: 700;
   }
@@ -475,85 +501,134 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
     padding-block: 0.3rem;
   }
 
+  /* ——— Más proyectos: listas en paneles blancos, cada área con su figura ——— */
   .subhead {
-    margin: 5rem 0 1.25rem;
-    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
-    font-weight: 800;
-    font-stretch: 125%;
-    letter-spacing: -0.015em;
+    margin: 4.5rem 0 1.25rem;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   .area {
-    margin: 2.25rem 0 0.4rem;
-    color: var(--accent);
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 2rem 0 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .area::before {
+    content: "";
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--shape-teal);
+  }
+
+  .area[data-shape="1"]::before {
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--shape-lilac);
+    box-shadow: inset 0 0 0 2px #2e2a33;
+    transform: rotate(-24deg);
+  }
+
+  .area[data-shape="2"]::before {
+    border-radius: 0;
+    background: var(--shape-star);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   }
 
   .others {
     list-style: none;
     display: grid;
-    border-top: 1px solid var(--border);
+    padding: 0.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
   }
 
   .others li {
     display: grid;
-    grid-template-columns: minmax(10rem, 14rem) 1fr minmax(10rem, 17rem);
+    grid-template-columns: minmax(10rem, 13rem) 1fr minmax(10rem, 16rem);
     gap: 0.3rem 1.5rem;
-    padding: 0.95rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+
+  .others li + li {
+    border-top: 1px solid var(--border);
   }
 
   .others li > a {
     font-weight: 700;
-    font-stretch: 110%;
     overflow-wrap: anywhere;
   }
 
   .others .muted {
-    font-stretch: 75%;
-    font-weight: 600;
+    font-size: 0.95rem;
   }
 
   .muted {
     color: var(--muted);
   }
 
-  /* Experiencia: sí es una secuencia, así que lleva línea de tiempo. */
+  /* ——— Experiencia: línea de tiempo en un panel ——— */
   .timeline {
     list-style: none;
     margin: 0;
-    padding: 0 0 0 1.75rem;
-    border-left: 2px solid var(--border);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
     display: grid;
-    gap: 2.5rem;
-    max-width: 50rem;
+    gap: 2.25rem;
+    max-width: 52rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
   }
 
   .timeline > li {
     position: relative;
     display: grid;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    padding-left: 1.9rem;
   }
 
   .timeline > li::before {
     content: "";
     position: absolute;
-    left: calc(-1.75rem - 8px);
-    top: 0.25rem;
-    width: 14px;
-    height: 12px;
-    border-radius: 7px 7px 0 0;
-    background: var(--accent);
+    left: 0;
+    top: 0.3rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: var(--shape-teal);
+  }
+
+  .timeline > li:nth-child(2)::before {
+    background: var(--shape-lilac);
+  }
+
+  .timeline > li:nth-child(3)::before {
+    background: var(--shape-sun);
+  }
+
+  .timeline > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(0.475rem - 1px);
+    top: 1.55rem;
+    bottom: -2rem;
+    width: 2px;
+    background: var(--border);
   }
 
   .timeline h3 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .period {
-    color: var(--accent);
-    font-size: 0.98rem;
-    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.95rem;
   }
 
   .timeline ul {
@@ -561,43 +636,55 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
     color: var(--muted);
   }
 
-  /* Habilidades: filas de área y lista corrida. */
+  /* ——— Habilidades: mosaico de paneles pastel ——— */
   .skill-grid {
     display: grid;
-    border-top: 1px solid var(--border);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
   }
 
   .skill-group {
     display: grid;
-    grid-template-columns: minmax(12rem, 17rem) 1fr;
-    gap: 0.4rem 1.5rem;
-    align-items: baseline;
-    padding: 1.05rem 0;
-    border-bottom: 1px solid var(--border);
+    gap: 0.85rem;
+    align-content: start;
+    padding: 1.35rem 1.4rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--pink);
+  }
+
+  .skill-group:nth-child(4n + 2) {
+    background: var(--lilac);
+  }
+
+  .skill-group:nth-child(4n + 3) {
+    background: var(--mint);
+  }
+
+  .skill-group:nth-child(4n + 4) {
+    background: var(--butter);
   }
 
   .skill-group h3 {
-    font-size: 1.05rem;
-    font-stretch: 100%;
+    font-size: 1.1rem;
   }
 
-  .skill-group :global(.chips) {
-    color: var(--text);
-  }
-
+  /* ——— Certificaciones: acordeón en un panel blanco ——— */
   .cert-grid {
     display: grid;
     max-width: 56rem;
-    border-top: 1px solid var(--border);
+    padding: 0.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
   }
 
-  .cert-group {
-    border-bottom: 1px solid var(--border);
+  .cert-group + .cert-group {
+    border-top: 1px solid var(--border);
   }
 
   .cert-group summary {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.75rem;
     min-height: 3rem;
     padding: 1rem 0;
@@ -615,9 +702,14 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
 
   .cert-group summary::after {
     content: "+";
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
     margin-inline-start: auto;
-    color: var(--primary);
-    font: 700 1.3rem/1 var(--font);
+    border-radius: 50%;
+    background: var(--surface-2);
+    font: 700 1.1rem/1 var(--font);
   }
 
   .cert-group[open] summary::after {
@@ -625,9 +717,11 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
   }
 
   .count {
-    color: var(--muted);
-    font-stretch: 75%;
-    font-weight: 600;
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    background: var(--butter);
+    font-size: 0.85rem;
+    font-weight: 700;
   }
 
   .cert-group ul {
@@ -637,84 +731,70 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
     padding: 0 0 1.25rem;
   }
 
-  /* Contacto: vuelve el azul vidriado, con un friso de azulejo arriba. */
-  .contact-band {
-    position: relative;
-    background: var(--glaze);
-    color: var(--on-glaze);
-  }
-
-  .frieze {
-    --s: 1.4rem;
-    background-position: 0 -0.7rem;
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1.4rem;
-  }
-
+  /* ——— Contacto: panel lila ——— */
   .contact {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
     gap: 2rem;
+    padding: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+    border-radius: 32px;
+    background: var(--lilac);
+    overflow: hidden;
+  }
+
+  .contact::after {
+    content: "";
+    position: absolute;
+    right: -2.5rem;
+    top: -2.5rem;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    background: var(--shape-sun);
+    opacity: 0.9;
+  }
+
+  .contact > * {
+    position: relative;
+    z-index: 1;
   }
 
   .contact > div:first-child {
     display: grid;
-    gap: 0.8rem;
+    gap: 0.75rem;
     max-width: 40rem;
   }
 
   .contact h2 {
-    font-size: clamp(2.2rem, 1.2rem + 4vw, 4.2rem);
-    font-weight: 900;
-    line-height: 0.95;
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
   }
 
-  .contact p,
   .contact .muted {
-    color: var(--on-glaze-muted);
+    color: var(--muted);
   }
 
   .footer {
-    padding-block: 1.5rem 2.25rem;
-    background: var(--glaze);
-    color: var(--on-glaze-muted);
+    padding-block: 0 2.5rem;
+    color: var(--muted);
     font-size: 0.92rem;
-    border-top: 1px solid color-mix(in srgb, var(--on-glaze) 18%, transparent);
   }
 
-  @media (max-width: 48rem) {
-    .hero-grid {
+  @media (max-width: 52rem) {
+    .hero-panel {
       grid-template-columns: 1fr;
     }
 
-    .hero-text {
-      padding-bottom: 0;
+    .shapes {
+      position: absolute;
+      top: 0.75rem;
+      right: -1rem;
+      width: 9.5rem;
     }
 
-    .dome {
-      width: 15rem;
-      justify-self: center;
-    }
-
-    .dome-tiles {
-      border-radius: 7.5rem 7.5rem 0 0;
-    }
-
-    .dome :global(.photo) {
-      width: 10.5rem;
-      height: 13.5rem;
-      border-radius: 5.25rem 5.25rem 0 0;
-    }
-
-    .facts div {
-      padding-right: 1.75rem;
-    }
-
-    .others li,
-    .skill-group {
+    .others li {
       grid-template-columns: 1fr;
     }
   }
