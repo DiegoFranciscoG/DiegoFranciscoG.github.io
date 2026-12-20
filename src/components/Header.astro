@@ -78,8 +78,8 @@ const sections = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(1.3) blur(10px);
     border-bottom: 1px solid var(--border);
   }
 
@@ -93,22 +93,28 @@ const sections = [
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     color: var(--text);
-    font-weight: 700;
+    font-weight: 800;
+    font-stretch: 118%;
     text-decoration: none;
     white-space: nowrap;
   }
 
+  /* Monograma con forma de cúpula, como la de la portada. */
   .mark {
     display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #1d4ed8, #0f766e);
-    color: #ffffff;
-    font: 700 0.85rem/1 var(--mono);
+    place-items: end center;
+    width: 2.1rem;
+    height: 2.4rem;
+    padding-bottom: 0.3rem;
+    border-radius: 1.05rem 1.05rem 0 0;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    font-stretch: 90%;
+    line-height: 1;
   }
 
   nav {
@@ -118,23 +124,25 @@ const sections = [
 
   nav ul {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.15rem;
     list-style: none;
   }
 
   nav a {
     display: inline-block;
-    padding: 0.5rem 0.65rem;
-    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
     color: var(--muted);
     font-weight: 600;
-    font-size: 0.93rem;
+    font-size: 0.95rem;
     text-decoration: none;
   }
 
   nav a:hover {
     color: var(--text);
-    background: var(--surface-2);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
   }
 
   .tools {
@@ -149,14 +157,19 @@ const sections = [
     place-items: center;
     min-width: 2.75rem;
     min-height: 2.75rem;
-    padding: 0 0.7rem;
-    border-radius: 10px;
+    padding: 0 0.75rem;
+    border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: transparent;
     color: var(--text);
-    font: 600 0.9rem/1 var(--font);
+    font: 600 0.92rem/1 var(--font);
     text-decoration: none;
     cursor: pointer;
+  }
+
+  .lang:hover,
+  .theme:hover {
+    border-color: var(--text);
   }
 
   .theme svg {
@@ -203,6 +216,10 @@ const sections = [
       margin-inline-start: 0;
       overflow-x: auto;
       scrollbar-width: none;
+    }
+
+    nav a {
+      padding-inline: 0 1.1rem;
     }
 
     .tools {
