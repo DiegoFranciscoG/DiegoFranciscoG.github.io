@@ -61,6 +61,12 @@ export interface OtherProject {
   description: Localized;
   stack: string;
   repo: string;
+  demo?: string;
+}
+
+export interface ProjectGroup {
+  area: Localized;
+  items: OtherProject[];
 }
 
 const repo = (name: string) => `${GITHUB}/${name}`;
@@ -78,8 +84,8 @@ export const person = {
     en: "I build business software for Ecuador grounded in official regulations —tax authority, social security, companies regulator and data protection law— with automated tests, continuous integration and security from the first commit.",
   },
   availability: {
-    es: "Disponibilidad inmediata · presencial, híbrido o remoto",
-    en: "Available now · on-site, hybrid or remote",
+    es: "Disponibilidad inmediata · remoto, o presencial e híbrido en Cuenca",
+    en: "Available now · remote, or on-site and hybrid in Cuenca",
   },
   languages: { es: "Español nativo · inglés técnico", en: "Spanish (native) · technical English" },
   photoAlt: { es: "Foto de Diego Francisco Granda Zhingre", en: "Photo of Diego Francisco Granda Zhingre" },
@@ -252,6 +258,146 @@ export const projects: Project[] = [
   },
 ];
 
+export const recentProjects: ProjectGroup[] = [
+  {
+    area: { es: "IA, datos y búsqueda", en: "AI, data & search" },
+    items: [
+      {
+        name: "cpc-mini",
+        description: {
+          es: "Clasificador propio de compras públicas: de una descripción libre al código CPC, entrenado con datos abiertos del SERCOP y ejecutable en CPU.",
+          en: "Custom public procurement classifier: from a free-text description to its CPC code, trained on SERCOP open data and runnable on CPU.",
+        },
+        stack: "Python",
+        repo: repo("cpc-mini"),
+      },
+      {
+        name: "lupa",
+        description: {
+          es: "Observatorio de la contratación pública: 2,25 millones de procesos del SERCOP con precio comparado, señales y SQL en el navegador.",
+          en: "Public procurement observatory: 2.25 million SERCOP processes with price comparison, red flags and SQL in the browser.",
+        },
+        stack: "Rust · DuckDB · TypeScript",
+        repo: repo("lupa"),
+      },
+      {
+        name: "lexec",
+        description: {
+          es: "Buscador de jurisprudencia de la Corte Constitucional: búsqueda híbrida por párrafo, red de precedentes y citas verificables, con anonimización.",
+          en: "Case law search for Ecuador's Constitutional Court: hybrid paragraph search, a precedent network and verifiable citations, with anonymization.",
+        },
+        stack: "Elixir · Phoenix LiveView · Meilisearch · Bumblebee",
+        repo: repo("lexec"),
+      },
+      {
+        name: "skillscope",
+        description: {
+          es: "Descubre y puntúa de 0 a 100 skills y plugins para agentes de código publicados en GitHub, con riesgos y evidencia.",
+          en: "Finds and scores from 0 to 100 the skills and plugins for coding agents published on GitHub, with risks and evidence.",
+        },
+        stack: "Python",
+        repo: repo("skillscope"),
+        demo: "https://diegofranciscog.github.io/skillscope/",
+      },
+    ],
+  },
+  {
+    area: { es: "Seguridad y DevSecOps", en: "Security & DevSecOps" },
+    items: [
+      {
+        name: "hardening-lab",
+        description: {
+          es: "Laboratorio reproducible de endurecimiento: Lynis, OpenSCAP (CIS), docker-bench y Trivy antes y después, Ansible y detección de deriva.",
+          en: "Reproducible hardening lab: Lynis, OpenSCAP (CIS), docker-bench and Trivy before and after, Ansible and drift detection.",
+        },
+        stack: "Python · Ansible · Docker",
+        repo: repo("hardening-lab"),
+        demo: "https://diegofranciscog.github.io/hardening-lab/",
+      },
+      {
+        name: "lente",
+        description: {
+          es: "Ingeniería inversa de formatos y binarios en Linux: describes un formato en Lua y lo lee campo a campo, solo lectura.",
+          en: "Reverse engineering of file formats and binaries on Linux: describe a format in Lua and it reads it field by field, read-only.",
+        },
+        stack: "Zig · Lua · Capstone · SQLite",
+        repo: repo("lente"),
+      },
+    ],
+  },
+  {
+    area: { es: "Full-stack y producto", en: "Full-stack & product" },
+    items: [
+      {
+        name: "norte",
+        description: {
+          es: "Empleos de tecnología cerca de ti o remotos, con tu encaje explicado y lo que te falta; se actualiza solo con GitHub Actions.",
+          en: "Tech jobs near you or remote, with your fit explained and what you are missing; it updates itself with GitHub Actions.",
+        },
+        stack: "Angular 22 · Spring Boot 4 · TypeScript",
+        repo: repo("norte"),
+        demo: "https://diegofranciscog.github.io/norte/",
+      },
+      {
+        name: "abaco",
+        description: {
+          es: "PWA gratuita para estudiar las carreras económicas y administrativas: 61 materias con fuentes oficiales, ejercicios y modo sin conexión.",
+          en: "Free PWA for business and economics students: 61 courses with official sources, exercises and offline mode.",
+        },
+        stack: "TypeScript",
+        repo: repo("abaco"),
+        demo: "https://diegofranciscog.github.io/abaco/",
+      },
+      {
+        name: "helpdesk-net",
+        description: {
+          es: "Mesa de ayuda con SLA sobre el calendario laboral de Ecuador, tiempo real y sugerencias de IA con revisión humana.",
+          en: "Help desk with SLAs on Ecuador's working calendar, real-time updates and AI suggestions with human review.",
+        },
+        stack: "C# · .NET 10 · Blazor · SignalR",
+        repo: repo("helpdesk-net"),
+      },
+      {
+        name: "unisfera",
+        description: {
+          es: "ERP universitario: matrícula, notas, pagos y becas con cada regla aplicada en base de datos, dominio e interfaz.",
+          en: "University ERP: enrollment, grades, payments and scholarships, with every rule enforced in the database, the domain and the UI.",
+        },
+        stack: "Spring Boot 4 · Angular 22 · PostgreSQL 18",
+        repo: repo("unisfera"),
+      },
+      {
+        name: "hilvana",
+        description: {
+          es: "Base local para atender clientes por WhatsApp, Instagram, Messenger y Shopify: conectores oficiales, claves en Vault y app Flutter.",
+          en: "Local-first base for customer support over WhatsApp, Instagram, Messenger and Shopify: official connectors, keys in Vault and a Flutter app.",
+        },
+        stack: "TypeScript · Deno · Flutter",
+        repo: repo("hilvana"),
+      },
+      {
+        name: "estrella",
+        description: {
+          es: "12 programas web gratuitos de dibujo, CAD, BIM, 3D y análisis solar para estudiantes de arquitectura.",
+          en: "12 free web tools for drawing, CAD, BIM, 3D and solar analysis for architecture students.",
+        },
+        stack: "TypeScript",
+        repo: repo("estrella"),
+        demo: "https://estrella-panel.netlify.app",
+      },
+      {
+        name: "turno-de-noche-nodo",
+        description: {
+          es: "Videojuego 3D educativo para aprender a operar un centro de datos: nueve turnos con tareas reales de energía, redes y respaldos.",
+          en: "Educational 3D game to learn how to run a data center: nine shifts with real power, networking and backup tasks.",
+        },
+        stack: "TypeScript · Three.js",
+        repo: repo("turno-de-noche-nodo"),
+      },
+    ],
+  },
+];
+
 export const otherProjects: OtherProject[] = [
   {
     name: "HuellitasInteligentes",
@@ -352,6 +498,10 @@ export const skills: SkillGroup[] = [
   {
     name: { es: "Seguridad y nube", en: "Security & cloud" },
     items: ["OWASP Top 10", "gitleaks", "SBOM", "AWS", "Google Cloud"],
+  },
+  {
+    name: { es: "Otros lenguajes en proyectos", en: "Other languages in projects" },
+    items: ["Rust", "Elixir", "Zig", "Deno"],
   },
 ];
 

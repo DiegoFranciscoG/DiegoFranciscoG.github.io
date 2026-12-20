@@ -9,6 +9,7 @@ import {
   otherProjects,
   person,
   projects,
+  recentProjects,
   skills,
   type Localized,
 } from "../src/data/profile";
@@ -37,6 +38,29 @@ describe("proyectos destacados", () => {
   it("las descripciones caben en una tarjeta", () => {
     for (const project of projects) {
       for (const lang of LANGS) expect(project.description[lang].length).toBeLessThanOrEqual(320);
+    }
+  });
+});
+
+describe("proyectos de 2026 por área", () => {
+  it("cada grupo tiene área y proyectos con repo propio, textos y demo https", () => {
+    for (const group of recentProjects) {
+      expect(filled(group.area)).toBe(true);
+      expect(group.items.length).toBeGreaterThan(0);
+      for (const item of group.items) {
+        expect(item.repo.startsWith(`${GITHUB}/`)).toBe(true);
+        expect(filled(item.description)).toBe(true);
+        if (item.demo) expect(item.demo).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
+  it("no repiten proyectos destacados ni otros proyectos", () => {
+    const names = recentProjects.flatMap((group) => group.items.map((item) => item.name));
+    expect(new Set(names).size).toBe(names.length);
+    for (const name of names) {
+      expect(projects.some((p) => p.name === name)).toBe(false);
+      expect(otherProjects.some((p) => p.name === name)).toBe(false);
     }
   });
 });
