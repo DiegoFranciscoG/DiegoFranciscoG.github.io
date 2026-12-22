@@ -2,7 +2,9 @@
 import { Picture } from "astro:assets";
 import photo from "../assets/photo.jpg";
 import {
+  ALDABA,
   GITHUB,
+  INSTAGRAM,
   LINKEDIN,
   certificationCount,
   certifications,
@@ -284,6 +286,8 @@ const projectCount = projects.length + recentProjects.reduce((sum, group) => sum
       <div class="actions">
         <a class="button primary" href={LINKEDIN}>{s.contactCta}</a>
         <a class="button" href={GITHUB}>GitHub</a>
+        <a class="button" href={INSTAGRAM}>Instagram</a>
+        <a class="button" href={ALDABA}>Aldaba Software</a>
       </div>
     </div>
   </section>

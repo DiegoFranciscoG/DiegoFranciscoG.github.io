@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import themeInit from "../scripts/theme-init.js?raw";
-import { GITHUB, LINKEDIN, education, person, type Lang } from "../data/profile";
+import { GITHUB, INSTAGRAM, LINKEDIN, education, person, type Lang } from "../data/profile";
 import { absoluteUrl, homePath, otherLang, t } from "../i18n/ui";
 
 interface Props {
@@ -27,7 +27,7 @@ const jsonLd = {
   jobTitle: person.role[lang],
   url: absoluteUrl(site, homePath(lang)),
   image: absoluteUrl(site, "/og-es.png"),
-  sameAs: [GITHUB, LINKEDIN],
+  sameAs: [GITHUB, LINKEDIN, INSTAGRAM],
   address: { "@type": "PostalAddress", addressLocality: "Cuenca", addressCountry: "EC" },
   alumniOf: { "@type": "EducationalOrganization", name: education.school },
   knowsAbout: ["Java", "Spring Boot", "C#", ".NET", "Python", "Angular", "Flutter", "PostgreSQL", "DevSecOps"],

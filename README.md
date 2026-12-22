@@ -1,6 +1,6 @@
 # Portafolio · Diego Francisco Granda Zhingre
 
-Sitio personal para el CV: quién soy, mis 10 proyectos de 2026 con capturas y enlaces al código, experiencia, habilidades y 34 certificaciones verificables, en español e inglés.
+Sitio personal para el CV: quién soy, mis 10 proyectos de 2026 con capturas y enlaces al código, experiencia, habilidades y 46 certificados y cursos, en español e inglés.
 
 [![CI y despliegue](https://github.com/DiegoFranciscoG/DiegoFranciscoG.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/DiegoFranciscoG/DiegoFranciscoG.github.io/actions/workflows/deploy.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-bc52ee)
@@ -108,7 +108,7 @@ No expone API: todo es HTML estático.
 
 ## Fuentes de datos y licencias
 - Capturas de pantalla: de mis propios repositorios, licencia MIT.
-- Certificaciones: enlaces a la verificación oficial de cada emisor.
+- Certificados: enlaces a la página de cada emisor cuando existe.
 - Código: licencia [MIT](LICENSE).
 
 ## Autor

@@ -17,6 +17,8 @@ export type Localized = Record<Lang, string>;
 
 export const GITHUB = "https://github.com/DiegoFranciscoG";
 export const LINKEDIN = "https://www.linkedin.com/in/diego-francisco-g-61b793254/";
+export const INSTAGRAM = "https://www.instagram.com/diego.granda.z/";
+export const ALDABA = "https://aldaba-software.netlify.app/";
 
 export interface Project {
   slug: string;
@@ -272,6 +274,15 @@ export const recentProjects: ProjectGroup[] = [
         repo: repo("cpc-mini"),
       },
       {
+        name: "memoria",
+        description: {
+          es: "Memoria local para agentes de IA: recuerda entre conversaciones, tapa secretos y datos personales antes de guardarlos y se conecta por MCP.",
+          en: "Local memory for AI agents: remembers across conversations, masks secrets and personal data before saving and connects over MCP.",
+        },
+        stack: "Python · SQLite · MCP",
+        repo: repo("memoria"),
+      },
+      {
         name: "lupa",
         description: {
           es: "Observatorio de la contratación pública: 2,25 millones de procesos del SERCOP con precio comparado, señales y SQL en el navegador.",
@@ -328,6 +339,16 @@ export const recentProjects: ProjectGroup[] = [
   {
     area: { es: "Full-stack y producto", en: "Full-stack & product" },
     items: [
+      {
+        name: "gchat",
+        description: {
+          es: "Convierte la hoja de cálculo de una pyme en un catálogo que los asistentes de IA pueden consultar (UCP y MCP), con vitrina web y pedido por WhatsApp.",
+          en: "Turns a small business spreadsheet into a catalog AI assistants can query (UCP and MCP), with a storefront and WhatsApp orders.",
+        },
+        stack: "TypeScript · Node · Cloudflare Workers · D1",
+        repo: repo("gchat"),
+        demo: "https://gchat.diegofranciscog.workers.dev",
+      },
       {
         name: "norte",
         description: {
@@ -445,6 +466,22 @@ export const otherProjects: OtherProject[] = [
 
 export const experience: Experience[] = [
   {
+    role: { es: "Desarrollador de software", en: "Software developer" },
+    organization: "Aldaba Software",
+    period: { es: "jun. 2026 – actualidad", en: "Jun 2026 – present" },
+    points: {
+      es: [
+        "Equipo de desarrollo que creamos en Cuenca: páginas web, bots de WhatsApp, sistemas a medida y facturación electrónica del SRI para negocios.",
+        "Bot de WhatsApp en Cloudflare con la API de Meta para atender clientes.",
+      ],
+      en: [
+        "Development team we started in Cuenca: websites, WhatsApp bots, custom systems and e-invoicing for local businesses.",
+        "WhatsApp bot on Cloudflare with Meta's API for customer support.",
+      ],
+    },
+    link: ALDABA,
+  },
+  {
     role: { es: "Practicante de desarrollo de software", en: "Software development intern" },
     organization: "RENAFIPSE",
     organizationDetail: {
@@ -478,7 +515,10 @@ export const experience: Experience[] = [
 export const education = {
   degree: { es: "Tecnólogo Superior en Desarrollo de Software", en: "Higher Technologist in Software Development" },
   school: "Instituto Superior Tecnológico del Azuay",
-  detail: { es: "Cuenca · carrera culminada en 2026", en: "Cuenca · completed in 2026" },
+  detail: {
+    es: "Cuenca · carrera culminada en 2026 · en homologación en la Universidad Católica de Cuenca",
+    en: "Cuenca · completed in 2026 · continuing toward an engineering degree at Universidad Católica de Cuenca",
+  },
 } as const;
 
 export const skills: SkillGroup[] = [
@@ -509,21 +549,25 @@ export const certifications: CertificationGroup[] = [
   {
     name: { es: "Nube e infraestructura", en: "Cloud & infrastructure" },
     items: [
-      { name: "AWS Technical Essentials", issuer: "AWS", year: 2026, url: "https://skillbuilder.aws/learn/K8C2FNZM6X/aws-technical-essentials-espaol-latam/2D4C2B2516" },
-      { name: "AWS Cloud Practitioner (CLF-C02) official practice set", issuer: "AWS", year: 2026, url: "https://skillbuilder.aws/learn/E4W52ZKK6P/official-practice-question-set-aws-certified-cloud-practitioner-clfc02--espaol-latam/X5TCJA7KQV" },
-      { name: "Essential Google Cloud Infrastructure: Core Services", issuer: "Google Cloud", year: 2024, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8289377" },
+      { name: "AWS Technical Essentials", issuer: "AWS", year: 2026 },
+      { name: "Google Cloud Fundamentals: Core Infrastructure", issuer: "Google Cloud", year: 2024, url: "https://www.skills.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8126586" },
       { name: "Getting Started with Google Kubernetes Engine", issuer: "Google Cloud", year: 2024, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8335301" },
+      { name: "Essential Google Cloud Infrastructure: Core Services", issuer: "Google Cloud", year: 2024, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8289377" },
+      { name: "Essential Google Cloud Infrastructure: Foundation", issuer: "Google Cloud", year: 2024, url: "https://www.skills.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8190482" },
+      { name: "Elastic Google Cloud Infrastructure: Scaling and Automation", issuer: "Google Cloud", year: 2024, url: "https://www.skills.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8323829" },
+      { name: "Preparing for Your Associate Cloud Engineer Journey", issuer: "Google Cloud", year: 2024, url: "https://www.skills.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8334221" },
       { name: "Perform Foundational Infrastructure Tasks in Google Cloud", issuer: "Google Cloud", year: 2024, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/6942617" },
       { name: "Google Cloud Computing Foundations: Networking", issuer: "Google Cloud", year: 2023, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/6729527" },
       { name: "Google Cloud Computing Foundations: Infrastructure", issuer: "Google Cloud", year: 2023, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/6684924" },
       { name: "Google Cloud Computing Foundations: Cloud Computing Fundamentals", issuer: "Google Cloud", year: 2023, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/6604631" },
       { name: "Cloud Computing", issuer: "Google", year: 2023, url: "https://skillshop.exceedlms.com/student/award/8p8NWQ8m8qcptrZ25odujvMg" },
-      { name: "Introduction to Generative AI", issuer: "Google Cloud", year: 2023, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/5986729" },
     ],
   },
   {
     name: { es: "Desarrollo de software y web", en: "Software & web development" },
     items: [
+      { name: "Python Essentials 1", issuer: "Cisco", year: 2026, url: "https://www.credly.com/badges/707e941b-df50-477e-8e17-4ab937f76b21" },
+      { name: "Aprende SQL desde cero", issuer: "midudev", year: 2026, url: "https://certificados.midudev.com/b500678e-f12c-4baa-b7f7-1880198e8a92.pdf" },
       { name: "JavaScript Algorithms and Data Structures", issuer: "freeCodeCamp", year: 2024, url: "https://freecodecamp.org/certification/woasous/javascript-algorithms-and-data-structures-v8" },
       { name: "Responsive Web Design", issuer: "freeCodeCamp", year: 2024, url: "https://freecodecamp.org/espanol/certification/woasous/responsive-web-design" },
       { name: "Java Fundamentals Course For Beginners", issuer: "Udemy", year: 2024, url: "https://www.udemy.com/certificate/UC-1baf6d53-8698-4557-a049-8031f9486556/" },
@@ -534,7 +578,6 @@ export const certifications: CertificationGroup[] = [
       { name: "Front End Development: HTML", issuer: "Great Learning", year: 2024, url: "https://www.mygreatlearning.com/certificate/KLXXUIGU" },
       { name: "Front End Development: CSS", issuer: "Great Learning", year: 2024, url: "https://www.mygreatlearning.com/certificate/NDSXKLTT" },
       { name: "Bases de Git y GitHub", issuer: "Desafío Latam", year: 2024, url: "https://cursos.desafiolatam.com/certificates/geovpuzfqx" },
-      { name: "Microsoft Learn achievement", issuer: "Microsoft", year: 2024, url: "https://learn.microsoft.com/en-us/users/diegofranciscograndazhingre-5198/achievements/45qn8ack" },
       { name: "Introducción a las habilidades profesionales en el desarrollo de software", issuer: "LinkedIn Learning", year: 2023, url: "https://www.linkedin.com/learning/certificates/e58869164078c2d4f3cabd480691aea55c9543666259ea76615db55fa90714c5" },
       { name: "Fundamentos esenciales de la programación", issuer: "LinkedIn Learning", year: 2023, url: "https://www.linkedin.com/learning/certificates/039a47f82ef9805ee181b724df77d5c75bac6db0f7eb7ce37f9aebbde2a0fa61" },
       { name: "Fundamentos de la programación: más allá de lo básico", issuer: "LinkedIn Learning", year: 2023, url: "https://www.linkedin.com/learning/certificates/0aeb58980b70329f4c414e1ad70267848bb92fe917e0becb7d8f613c297dfb21" },
@@ -542,21 +585,35 @@ export const certifications: CertificationGroup[] = [
     ],
   },
   {
-    name: { es: "Datos y BI", en: "Data & BI" },
+    name: { es: "IA, datos y BI", en: "AI, data & BI" },
     items: [
+      { name: "Introduction to AI and Machine Learning on Google Cloud", issuer: "Google Cloud", year: 2024, url: "https://www.skills.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/12655940" },
+      { name: "Google Cloud Computing Foundations: Data, ML, and AI", issuer: "Google Cloud", year: 2024, url: "https://www.skills.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/8335259" },
+      { name: "Introduction to Generative AI", issuer: "Google Cloud", year: 2023, url: "https://www.cloudskillsboost.google/public_profiles/04c17f59-c775-4c12-b411-5f681170dfa7/badges/5986729" },
+      { name: "Ciencia y Análisis de Datos", issuer: "HP LIFE", year: 2026, url: "https://api.life-global.org/learning/api/certificates/0bff202b-7c11-47b2-968e-bddf03a8e724" },
       { name: "Scientific Computing with Python", issuer: "freeCodeCamp", year: 2025, url: "https://freecodecamp.org/certification/woasous/scientific-computing-with-python-v7" },
       { name: "Data Visualization with Power BI", issuer: "Great Learning", year: 2024, url: "https://www.mygreatlearning.com/certificate/HUUEZLFP" },
+      { name: "Get data with Power BI Desktop", issuer: "Microsoft Learn", year: 2024, url: "https://learn.microsoft.com/en-us/users/diegofranciscograndazhingre-5198/achievements/45qn8ack" },
       { name: "Use Excel Spreadsheets with Python", issuer: "Udemy", year: 2024, url: "https://www.udemy.com/certificate/UC-ca0cacd7-6974-421f-9b88-ebfe99aa06a1/" },
       { name: "Introduction to Data Analytics", issuer: "Simplilearn", year: 2024, url: "https://simpli-web.app.link/e/f92o5YNRQIb" },
+      { name: "Taller Mujer y el poder de los datos en los negocios (WiDS Cuenca)", issuer: "EDEC EP", year: 2026 },
+    ],
+  },
+  {
+    name: { es: "Ciberseguridad e IoT", en: "Cybersecurity & IoT" },
+    items: [
+      { name: "Introduction to Cybersecurity", issuer: "Cisco", year: 2026, url: "https://www.credly.com/badges/8164aae8-5265-46de-98b3-9a6ef0eb8749" },
+      { name: "Ciberseguridad en la era digital: protección de datos y desafíos emergentes", issuer: "Desafío Latam", year: 2024, url: "https://cursos.desafiolatam.com/certificates/7ddvxsb4d5" },
+      { name: "Introducción a IoT", issuer: "Cisco", year: 2023 },
     ],
   },
   {
     name: { es: "Complementarias", en: "Additional" },
     items: [
-      { name: "Ciberseguridad en la era digital: protección de datos y desafíos emergentes", issuer: "Desafío Latam", year: 2024, url: "https://cursos.desafiolatam.com/certificates/7ddvxsb4d5" },
       { name: "English for Developers & IT Professionals", issuer: "Desafío Latam", year: 2024, url: "https://cursos.desafiolatam.com/certificates/boad1qvy6b" },
-      { name: "Introducción a IoT", issuer: "Cisco", year: 2023 },
-      { name: "Advanced Microsoft Word", issuer: "Udemy", year: 2025 },
+      { name: "La planificación estratégica en la era de la IA", issuer: "HP LIFE", year: 2026, url: "https://api.life-global.org/learning/api/certificates/1b332521-86be-479e-aa52-31bfca2c2219" },
+      { name: "Excel para principiantes enfocado a los negocios", issuer: "Udemy", year: 2024, url: "https://www.udemy.com/certificate/UC-38026699-50e8-4cb1-91b8-f17bf8254a52/" },
+      { name: "Advanced Microsoft Word With Job Success", issuer: "Udemy", year: 2025, url: "https://www.udemy.com/certificate/UC-58c6a306-3544-4f0e-8788-8692bcfcaa80/" },
       { name: "Fundamentos de Marketing Digital", issuer: "Google", year: 2022 },
     ],
   },
